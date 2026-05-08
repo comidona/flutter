@@ -10,6 +10,7 @@
 
 import 'package:flutter/material.dart';
 import '../models/character.dart';
+import '../theme/status_colors.dart';
 
 class DetailScreen extends StatelessWidget {
   final Character character;
@@ -23,11 +24,8 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = switch (character.status.toLowerCase()) {
-      'alive' => Colors.green,
-      'dead' => Colors.red,
-      _ => Colors.grey,
-    };
+    // Theme-aware: cambia con light/dark via ThemeExtension
+    final statusColor = context.statusColors.forStatus(character.status);
 
     return Scaffold(
       body: CustomScrollView(

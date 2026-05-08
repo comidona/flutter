@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/character.dart';
 import '../providers/characters_provider.dart';
 import '../providers/filtered_characters_provider.dart';
+import '../theme/status_colors.dart';
 
 class CharactersListWidget extends ConsumerWidget {
   final void Function(Character character, String heroTag) onCharacterTap;
@@ -106,11 +107,8 @@ class _CharacterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = switch (character.status.toLowerCase()) {
-      'alive' => Colors.green,
-      'dead' => Colors.red,
-      _ => Colors.grey,
-    };
+    // Theme-aware: cambia con light/dark via ThemeExtension
+    final statusColor = context.statusColors.forStatus(character.status);
 
     return GestureDetector(
       onTap: onTap,

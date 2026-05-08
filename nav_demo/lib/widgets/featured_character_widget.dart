@@ -123,11 +123,8 @@ class _StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = switch (status.toLowerCase()) {
-      'alive' => Colors.green,
-      'dead' => Colors.red,
-      _ => Colors.grey,
-    };
+    // Theme-aware: cambia con light/dark
+    final color = context.statusColors.forStatus(status);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
