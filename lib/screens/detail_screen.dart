@@ -29,6 +29,7 @@ class DetailScreen extends StatelessWidget {
 
     return Scaffold(
       body: CustomScrollView(
+        
         slivers: [
           // SliverAppBar con la imagen del personaje
           SliverAppBar(
@@ -50,12 +51,17 @@ class DetailScreen extends StatelessWidget {
                   fit: BoxFit.cover,
                 ),
               ),
+              centerTitle: true,
             ),
           ),
 
           // Contenido
           SliverToBoxAdapter(
-            child: Padding(
+            child: 
+            Column(
+              children: [
+          
+            Padding(
               padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +88,9 @@ class DetailScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-
+     
+              ],
+            ),
                   const SizedBox(height: 24),
 
                   // Datos del personaje en cards
